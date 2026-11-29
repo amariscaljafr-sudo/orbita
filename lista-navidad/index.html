@@ -101,13 +101,14 @@ body{background:radial-gradient(ellipse at 50% -10%,var(--bg-2),var(--bg) 65%) f
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- Interior ---------- */
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.eyebrow{display:block;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
 .inside h2{font-family:var(--font-script);font-weight:400;font-size:clamp(2.8rem,9vw,3.6rem);line-height:1;margin:0;color:var(--accent)}
 .close{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink-soft);cursor:pointer;display:grid;place-items:center}
 .close:hover{color:var(--ink);border-color:var(--ink-soft)}
 ul.wish{list-style:none;margin:0;padding:0}
 .item{border-bottom:1px solid transparent}
-.row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;min-height:56px}
+.row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:14px;min-height:56px;padding-block:9px}
 .box{appearance:none;-webkit-appearance:none;margin:0;width:30px;height:30px;border:2.5px solid var(--ink);border-radius:6px;background:#fff;cursor:pointer;position:relative;transform:rotate(-2deg);transition:transform .15s}
 .box:not(:disabled):hover{transform:rotate(-2deg) scale(1.08)}
 .box:checked::after{content:"";position:absolute;left:7px;top:-6px;width:11px;height:21px;border:solid var(--check);border-width:0 4px 4px 0;transform:rotate(40deg);animation:tick .25s ease-out}
@@ -136,7 +137,7 @@ ul.wish{list-style:none;margin:0;padding:0}
 .idea small{font-size:11.5px;color:var(--ink-soft);display:flex;align-items:center;gap:4px}
 
 .sub{list-style:none;margin:0 0 6px 48px;padding:0}
-.sub .row{grid-template-columns:30px 1fr;min-height:44px}
+.sub .row{grid-template-columns:30px 1fr;min-height:44px;padding-block:4px}
 .sub .box{width:24px;height:24px;border-width:2px}
 .sub .box:checked::after{left:5px;top:-5px;width:9px;height:17px;border-width:0 3.5px 3.5px 0}
 .sub .name{font-size:clamp(1.4rem,4.6vw,1.65rem);font-weight:500}
@@ -145,8 +146,14 @@ ul.wish{list-style:none;margin:0;padding:0}
 
 .box:focus-visible,.close:focus-visible,.seal:focus-visible,.orn:focus-visible,.more:focus-visible,.idea:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
 
-.count{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted)}
-.count b{font-variant-numeric:tabular-nums;color:var(--fg)}
+.count{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.cal{width:118px;background:#fffdf6;border-radius:10px;overflow:hidden;text-align:center;color:#1f2a44;box-shadow:0 12px 24px -14px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.06);transform:rotate(var(--r,-2deg));transition:transform .3s}
+.cal:hover{transform:rotate(0) translateY(-3px)}
+.cal .top{position:relative;background:linear-gradient(180deg,var(--wax-hi),var(--wax));color:#fff1c4;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding:9px 0 7px}
+.cal .top::before,.cal .top::after{content:"";position:absolute;top:-5px;width:8px;height:14px;border-radius:4px;background:#2a2a2a}
+.cal .top::before{left:28px}.cal .top::after{right:28px}
+.cal b{display:block;font-family:var(--font-script);font-weight:400;font-size:62px;line-height:1.05;color:var(--velvet);padding-top:4px;font-variant-numeric:tabular-nums}
+.cal span{display:block;font-family:var(--font-hand);font-size:21px;line-height:1;padding:0 6px 12px;color:#64708a}
 
 .spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:20;background:var(--gold-hi);box-shadow:0 0 8px var(--gold)}
 </style>
@@ -154,11 +161,12 @@ ul.wish{list-style:none;margin:0;padding:0}
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <div class="stage">
+  <div class="count" id="count" aria-label="Cuenta atrás"></div>
   <div class="card" id="card">
     <div class="tilt" id="tilt">
       <div class="inside" id="inside">
         <div class="head">
-          <h2>Mi lista</h2>
+          <div><span class="eyebrow">Navidad 2026</span><h2>Lista de regalos</h2></div>
           <button class="close" id="close" aria-label="Cerrar la tarjeta" title="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         </div>
         <ul class="wish" id="list"></ul>
@@ -185,7 +193,6 @@ ul.wish{list-style:none;margin:0;padding:0}
       </div>
     </div>
   </div>
-  <div class="count" id="count"></div>
 </div>
 
 <script>
@@ -222,7 +229,7 @@ function render(){
     const mine = !!(r && me && r.by === me);
     const hasDetail = g.chips || g.ideas;
     const n = (g.ideas||[]).length;
-    const moreBtn = hasDetail ? `<button class="more" data-toggle="${g.id}" aria-expanded="${expanded.has(g.id)}">${n ? n + (n>1?" ideas":" idea") : "Detalles"} ${CHEV}</button>` : (mine ? `<span class="mine">Lo regalas tú</span>` : "<span></span>");
+    const moreBtn = hasDetail ? `<button class="more" data-toggle="${g.id}" aria-expanded="${expanded.has(g.id)}">${n ? "Ideas" : "Detalles"} ${CHEV}</button>` : (mine ? `<span class="mine">Lo regalas tú</span>` : "<span></span>");
     let box;
     if (g.options) box = `<input type="checkbox" class="box" ${r?"checked":""} disabled aria-label="${esc(g.name)}">`;
     else box = `<input type="checkbox" class="box" id="c-${g.id}" data-id="${g.id}" ${r?"checked":""} ${(lock || (r && !mine))?"disabled":""} aria-label="${esc(g.name)}">`;
@@ -246,8 +253,10 @@ function render(){
       <div class="row">${box}<label class="name" ${g.options?"":`for="c-${g.id}"`}>${esc(g.name)}</label>${moreBtn}</div>
       ${detail}${sub}</li>`;
   }).join("");
-  const free = GIFTS.filter(g=>!reservations[g.id]).length;
-  document.getElementById("count").innerHTML = `<span><b>${days(11,24)}</b> días para Nochebuena</span><span aria-hidden="true">·</span><span><b>${days(0,6)}</b> para Reyes</span>` + (owner||!dbRef ? "" : `<span aria-hidden="true">·</span><span><b>${free}</b> deseos libres</span>`);
+  const d1 = days(11,24), d2 = days(0,6);
+  document.getElementById("count").innerHTML =
+    `<div class="cal"><div class="top">24 dic</div><b>${d1}</b><span>${d1===1?"día":"días"} para Nochebuena</span></div>
+     <div class="cal" style="--r:2.5deg"><div class="top">6 ene</div><b>${d2}</b><span>${d2===1?"día":"días"} para Reyes</span></div>`;
 }
 function days(m,d){ const n=new Date(), t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()); let t=new Date(n.getFullYear(),m,d); if(t<t0) t=new Date(n.getFullYear()+1,m,d); return Math.round((t-t0)/864e5); }
 function showMsg(t){ const m=document.getElementById("msg"); m.textContent=t; m.hidden=!t; }
