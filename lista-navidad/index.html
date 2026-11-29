@@ -83,6 +83,10 @@ body{background:radial-gradient(ellipse at 50% -10%,var(--bg-2),var(--bg) 65%) f
   background-image:repeating-linear-gradient(var(--paper) 0 39px,var(--rule) 39px 40px)}
 .back p{margin:0;font-family:var(--font-hand);font-size:30px;line-height:40px;max-width:22ch;transform:translateY(var(--base,7px))}
 .back svg{height:80px;padding-top:20px}
+.dare{color:var(--accent);font-weight:700;rotate:-2deg;padding-top:40px}
+.back p.dare{max-width:20ch}
+.dare-m{display:none;margin:0;font-family:var(--font-hand);font-size:24px;line-height:40px;font-weight:700;color:var(--accent);transform:translateY(5px) rotate(-1.5deg)}
+@media (max-width:999px){.dare-m{display:block}}
 .back .sign{font-family:var(--font-script);font-size:48px;line-height:80px;color:var(--accent);transform:translateY(12px)}
 
 @media (min-width:1000px){
@@ -170,6 +174,7 @@ ul.wish{list-style:none;margin:0;padding:0}
           <div><span class="eyebrow">Navidad 2026</span><h2>Lista de regalos</h2></div>
           <button class="close" id="close" aria-label="Cerrar la tarjeta" title="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         </div>
+        <p class="dare-m">Reto navideño: ¡a ver lo bien que me conocéis!</p>
         <div class="count" id="count" aria-label="Cuenta atrás"></div>
         <ul class="wish" id="list"></ul>
         <p class="msg" id="msg" hidden></p>
@@ -190,6 +195,7 @@ ul.wish{list-style:none;margin:0;padding:0}
         <div class="face back">
           <svg width="84" height="52" viewBox="0 0 80 50" aria-hidden="true"><path d="M40 28 C30 10 12 14 4 8 C10 18 6 26 14 32 C22 30 30 34 40 28Z" fill="#2c6b4c"/><path d="M40 28 C50 10 68 14 76 8 C70 18 74 26 66 32 C58 30 50 34 40 28Z" fill="#2c6b4c"/><circle cx="36" cy="32" r="5" fill="#c22a3d"/><circle cx="45" cy="33" r="5" fill="#c22a3d"/><circle cx="40" cy="25" r="5" fill="#9e1b2c"/></svg>
           <p>Lo mejor de estas fiestas es estar juntos. Pero, por si alguien me pregunta…</p>
+          <p class="dare">Reto navideño: ¡a ver lo bien que me conocéis!</p>
           <span class="sign">Con cariño</span>
         </div>
       </div>
@@ -213,6 +219,7 @@ const GIFTS = [
      {key:"futbol", name:"Partido de Liga o Champions"},
      {key:"wow", name:"Entradas para WOW FC"}]},
   {id:"gabardina", name:"Gabardina corta"},
+  {id:"pijama", name:"Pijama de seda"},
   {id:"decoracion", name:"Decoración para el cuarto", ideas:[
      {name:"Luz LED para el monitor", store:"SHEIN", url:"https://onelink.shein.com/62/69qaxrboafe4?shc=2_RFMBEqEAGZV", img:"img/deco-luz-monitor.jpg"},
      {name:"Cristo Redentor de bloques", store:"SHEIN", url:"https://onelink.shein.com/62/69qb55ougfgb?shc=2_RFM57oIHY7A", img:"img/deco-bloques-monumentos.jpg"},
@@ -221,8 +228,14 @@ const GIFTS = [
      {name:"Alfombrilla XL negra ondulada", store:"SHEIN", url:"https://onelink.shein.com/62/69qb9xcit1rz?shc=2_RFM5m47lr6y", img:"img/deco-alfombrilla.jpg"},
      {name:"Planta artificial de bonsái con flores", store:"SHEIN", url:"https://onelink.shein.com/62/69qbd7qe1wf6?shc=2_RFM5nWKRRD1", img:"img/deco-plantas.jpg"},
      {name:"Cojín con forma de dado", store:"SHEIN", url:"https://onelink.shein.com/62/69qbe3avus0m?shc=2_RFM5aVDiyrP", img:"img/deco-cojin-dado.jpg"},
-     {name:"Alfombra redonda esponjosa", store:"SHEIN", url:"https://onelink.shein.com/62/69qbh3tl13ec?shc=2_RFM6SNQix34", img:"img/deco-alfombra-redonda.jpg"}]},
-  {id:"funda", name:"Funda para el móvil"},
+     {name:"Alfombra redonda esponjosa", store:"SHEIN", url:"https://onelink.shein.com/62/69qbh3tl13ec?shc=2_RFM6SNQix34", img:"img/deco-alfombra-redonda.jpg"},
+     {name:"Escultura de piedras apiladas (talla pequeña)", store:"SHEIN", url:"https://onelink.shein.com/62/69qbpnmekybp?shc=2_RFM6a2X7Gc6", img:"img/deco-gabinete.jpg"},
+     {name:"Reloj de arena de cristal", store:"SHEIN", url:"https://onelink.shein.com/62/69qbsabvjfh9?shc=2_RFMQuzPzfYF", img:"img/deco-reloj-arena.jpg"},
+     {name:"Libros decorativos (3 piezas)", store:"SHEIN", url:"https://onelink.shein.com/62/69qbufa3dq16?shc=2_RFMQsA8qXt3", img:"img/deco-libros.jpg"}]},
+  {id:"funda", name:"Funda para el móvil", ideas:[
+     {name:"Funda negra de silicona", store:"SHEIN", url:"https://onelink.shein.com/62/69qbvyiyko09?shc=2_RFMQTCJdzne", img:"img/funda-negra.jpg"},
+     {name:"Funda de cocodrilo negra brillante", store:"SHEIN", url:"https://onelink.shein.com/62/69qbxfsslg1o?shc=2_RFMQ4hnb6HT", img:"img/funda-cocodrilo.jpg"},
+     {name:"Funda de cocodrilo azul", store:"SHEIN", url:"https://onelink.shein.com/62/69qbyp6i6pi5?shc=2_RFMQOSg3zDF", img:"img/funda-cocodrilo-azul.jpg"}]},
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
