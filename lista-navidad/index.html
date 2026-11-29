@@ -525,9 +525,21 @@ listEl.addEventListener("change", async e => {
 
 render();
 
+/* Fuera de Claude: las casillas se guardan solo en este dispositivo */
+function localMode(){
+  me = "yo"; canWrite = true;
+  try { reservations = JSON.parse(localStorage.getItem("casillas") || "{}"); } catch(e){ reservations = {}; }
+  const save = () => { try { localStorage.setItem("casillas", JSON.stringify(reservations)); } catch(e){} };
+  dbRef = { doc: id => ({
+    set: async d => { reservations[id] = {by:"yo", option:d.option || null}; save(); render(); },
+    delete: async () => { delete reservations[id]; save(); render(); }
+  })};
+  render();
+}
+
 /* ---------- Casillas compartidas ---------- */
 (async () => {
-  if (!window.claude?.use) return;
+  if (!window.claude?.use) { localMode(); return; }
   const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
   if (user){ try{ owner = (await user.isOwner()) ?? false; me = await user.id(); }catch(e){} }
   if (!db){ render(); return; }
