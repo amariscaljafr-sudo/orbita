@@ -134,6 +134,7 @@ ul.wish > .item:first-child{border-top:0}
 .detail > div{overflow:hidden;min-width:0}
 .detail-in{padding:12px 0 2px 42px;display:flex;flex-direction:column;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1px solid rgba(0,0,0,.25);vertical-align:-1px}
 .chip{font-size:12.5px;font-weight:500;border:1px solid var(--card-line);border-radius:999px;padding:4px 11px;color:var(--ink)}
 .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .idea{display:flex;align-items:center;gap:2px;border:1px solid var(--card-line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0;background:rgba(255,255,255,.35)}
@@ -254,9 +255,7 @@ const GIFTS = [
   {id:"portatil", name:"Portátil", chips:["14 pulgadas","Windows 11","Batería de larga duración","SSD de 512 GB o más","16 GB de RAM"]},
   {id:"muaythai", name:"Ropa de Muay Thai", ideas:[
      {name:"Pantalón Microfiber blanco", store:"Waikru", price:"38,95 €", url:"https://waikrumuaythai.com/producto/muay-thai-shorts-microfiber-white/", img:"img/muaythai-blanco.jpg"}]},
-  {id:"tobilleras", name:"Tobilleras de Muay Thai (rojas o blancas)", ideas:[
-     {name:"Tobilleras Nationman rojas", store:"Waikru", price:"15,00 €", url:"https://waikrumuaythai.com/producto/tobillera-elastica-nationman-nt-02/", img:"img/tobilleras-rojas.jpg"},
-     {name:"Tobilleras Buddha blancas", store:"Buddha", url:"https://buddhafightwear.com/products/tobilleras-de-muay-thai-kick-boxing-k1-mma-blancas", img:"img/tobilleras-blancas.jpg"}]},
+  {id:"tobilleras", name:"Tobilleras Muay Thai", chipsLabel:"Ideas", chips:[{t:"Color rojo", c:"#c8283d"},{t:"Color blanco", c:"#ffffff"}]},
   {id:"tarjeta", name:"Tarjeta regalo H&M o Zara"},
   {id:"experiencia", name:"Una experiencia", options:[
      {key:"viaje", name:"Un viaje"},
@@ -271,10 +270,7 @@ const GIFTS = [
      {name:"Olay Eyes Ultimate contorno de ojos", store:"Primor", price:"19,93 €", url:"https://www.primor.eu/es_es/olay-contorno-de-ojos-eyes-ultimate-14735.html", img:"img/ojeras-olay.jpg"},
      {name:"Garnier Vitamina C contorno de ojos", store:"Primor", price:"9,55 €", url:"https://www.primor.eu/es_es/garnier-contorno-de-ojos-vitamina-c-skin-active-77897.html", img:"img/ojeras-garnier.jpg"}]},
   {id:"marvis", name:"Pasta de dientes Marvis", ideas:[
-     {name:"Marvis Classic Strong Mint", store:"Primor", price:"7,19 €", url:"https://www.primor.eu/es_es/marvis-pasta-de-dientes-classic-strong-mint-147954.html", img:"img/marvis-classic.jpg"},
-     {name:"Marvis Whitening Mint", store:"Primor", price:"7,94 €", url:"https://www.primor.eu/es_es/marvis-pasta-de-dientes-whitening-mint-147953.html", img:"img/marvis-whitening.jpg"},
-     {name:"Marvis Aquatic Mint", store:"Primor", price:"7,94 €", url:"https://www.primor.eu/es_es/marvis-pasta-de-dientes-acquatic-mint-96655.html", img:"img/marvis-aquatic.jpg"},
-     {name:"Marvis Jasmin Mint", store:"Primor", price:"7,15 €", url:"https://www.primor.eu/es_es/marvis-pasta-de-dientes-jazmin-mint-96657.html", img:"img/marvis-jasmin.jpg"}]},
+     {name:"Marvis Whitening Mint (la gris)", store:"Primor", price:"7,94 €", url:"https://www.primor.eu/es_es/marvis-pasta-de-dientes-whitening-mint-147953.html", img:"img/marvis-whitening.jpg"}]},
   {id:"decoracion", name:"Decoración para el cuarto", ideas:[
      {name:"Luz LED para el monitor", store:"SHEIN", url:"https://onelink.shein.com/62/69qaxrboafe4?shc=2_RFMBEqEAGZV", img:"img/deco-luz-monitor.jpg"},
      {name:"Cristo Redentor de bloques", store:"SHEIN", url:"https://onelink.shein.com/62/69qb55ougfgb?shc=2_RFM57oIHY7A", img:"img/deco-bloques-monumentos.jpg"},
@@ -333,13 +329,13 @@ function render(){
     const r = owner ? null : reservations[g.id];
     const mine = !!(r && me && r.by === me);
     const hasDetail = g.chips || g.ideas;
-    const moreBtn = hasDetail ? `<button class="more" data-toggle="${g.id}" aria-expanded="${expanded.has(g.id)}">${g.ideas ? "Ideas" : "Detalles"} ${CHEV}</button>` : (mine ? `<span class="mine">Lo regalas tú</span>` : "<span></span>");
+    const moreBtn = hasDetail ? `<button class="more" data-toggle="${g.id}" aria-expanded="${expanded.has(g.id)}">${g.ideas ? "Ideas" : (g.chipsLabel || "Detalles")} ${CHEV}</button>` : (mine ? `<span class="mine">Lo regalas tú</span>` : "<span></span>");
     const box = g.options
       ? `<input type="checkbox" class="box" ${r?"checked":""} disabled aria-label="${esc(g.name)}">`
       : `<input type="checkbox" class="box" id="c-${g.id}" data-id="${g.id}" ${r?"checked":""} ${(lock || (r && !mine))?"disabled":""} aria-label="${esc(g.name)}">`;
     let detail = "";
     if (hasDetail){
-      const chips = g.chips ? `<div class="chips">${g.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>` : "";
+      const chips = g.chips ? `<div class="chips">${g.chips.map(c=> typeof c === "string" ? `<span class="chip">${esc(c)}</span>` : `<span class="chip"><i class="dot" style="background:${esc(c.c)}"></i>${esc(c.t)}</span>`).join("")}</div>` : "";
       const ideas = g.ideas ? `<div class="ideas">${g.ideas.map(i=>`
         <a class="idea" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener">
           <span class="pic">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:""}</span>
