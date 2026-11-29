@@ -163,19 +163,29 @@ ul.wish > .item:first-child{border-top:0}
   .card.open .inside{margin-left:50%}
   .card.open .cover{left:50%}
 }
-/* Móvil: la portada se aparta y las dos páginas quedan una encima de otra */
+/* Móvil: libro horizontal; la hoja de las frases se pasa como una página */
+.turn{display:none}
 @media (max-width:999px){
   .card.open .cover{pointer-events:none}
   .card.open .cover .face{opacity:0;transition:opacity .3s .8s}
-  .pg-left{display:block;padding:0;border-radius:6px 6px 0 0}
-  .pg-left .left{padding:60px 30px 46px;gap:18px}
-  .pg-right{border-radius:0 0 6px 6px}
-  .pg-right .shade{background:linear-gradient(180deg,rgba(60,40,10,.13),transparent 26px)}
+  .inside{height:min(720px, calc(100svh - 56px));min-height:520px;perspective:2200px}
+  .card:not(.open) .inside{max-height:none}
+  .pg-left{display:block;position:absolute;inset:0;z-index:3;padding:0;border-radius:6px;transform-origin:left center;transition:transform 1s cubic-bezier(.45,0,.2,1),box-shadow 1s;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:6px 0 18px -6px rgba(60,40,10,.35)}
+  .pg-left::before,.pg-left::after{z-index:1}
+  .card.flipped .pg-left{transform:rotateY(-180deg);pointer-events:none;box-shadow:none}
+  .pg-left .left{gap:16px;padding:50px 30px 70px}
+  .pg-left .curl{position:absolute;right:0;bottom:0;width:46px;height:46px;border-radius:0 0 6px 0;background:linear-gradient(135deg,transparent 50%,#e9dcc0 50%,#f8f0de 70%,#e3d3b2 100%);box-shadow:-3px -3px 6px rgba(60,40,10,.12);pointer-events:none;z-index:2}
+  .pg-right{position:absolute;inset:0;padding:0;border-radius:6px}
+  .pg-scroll{position:absolute;inset:20px;overflow-y:auto;overscroll-behavior:contain;padding:58px 8px 28px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .close{top:26px;right:26px}
+  .turn{display:inline-flex;align-items:center;gap:6px;position:absolute;z-index:4;font-family:var(--font-hand);font-weight:700;font-size:22px;line-height:1;color:var(--berry);background:var(--card);border:1px solid color-mix(in srgb,var(--berry) 35%,transparent);border-radius:999px;padding:7px 14px 8px;cursor:pointer}
+  .turn.next{right:34px;bottom:34px;animation:nudge 2.4s ease-in-out infinite}
+  .turn.prev{left:26px;top:26px;padding:6px 12px 7px;font-size:19px}
+  .card:not(.flipped) .turn.prev{visibility:hidden}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 }
 @media (max-width:480px){
-  .pg{padding:58px 26px 46px}
-  .pg-left{padding:0}
-  .close{top:24px;right:24px}
+  .pg-scroll{padding:58px 4px 26px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -189,6 +199,8 @@ ul.wish > .item:first-child{border-top:0}
       <section class="pg pg-right paper" aria-label="Lista de regalos">
         <div class="shade"></div>
         <button class="close" id="close" aria-label="Cerrar la tarjeta" title="Cerrar"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        <button class="turn prev" id="turnPrev" aria-label="Volver a la página anterior">‹ Volver</button>
+        <div class="pg-scroll" id="pgScroll">
         <div class="list-head">
           <h2>Lista de regalos</h2>
           <span class="year">Navidad 2026</span>
@@ -196,6 +208,7 @@ ul.wish > .item:first-child{border-top:0}
         </div>
         <ul class="wish" id="list"></ul>
         <p class="msgline" id="msg" hidden></p>
+        </div>
       </section>
     </div>
 
@@ -297,7 +310,7 @@ function leftHTML(){
     <span class="sign">Con cariño</span>
   </div>`;
 }
-document.getElementById("pgLeft").innerHTML = leftHTML();
+document.getElementById("pgLeft").innerHTML = leftHTML() + `<span class="curl" aria-hidden="true"></span><button class="turn next" id="turnNext">Pasa la página ›</button>`;
 document.getElementById("backFace").insertAdjacentHTML("beforeend", leftHTML());
 
 /* ---------- Lista ---------- */
@@ -460,7 +473,23 @@ front.addEventListener("click", e => {
   if ((e.clientY - r.top) / r.height < 0.4){ shoot((e.clientX-r.left)*k - 60*k, (e.clientY-r.top)*k - 20*k); chime(1175 + Math.random()*400); return; }
   openCard();
 });
-document.getElementById("close").addEventListener("click", () => { card.classList.remove("open","opening"); window.scrollTo({top:0,behavior:"smooth"}); });
+document.getElementById("close").addEventListener("click", () => { card.classList.remove("open","opening","flipped"); window.scrollTo({top:0,behavior:"smooth"}); });
+
+/* Pasar página (móvil) */
+function turn(next){
+  if (next === card.classList.contains("flipped")) return;
+  card.classList.toggle("flipped", next); chime(next ? 880 : 660);
+  if (next) document.getElementById("pgScroll").scrollTop = 0;
+}
+document.getElementById("turnNext").addEventListener("click", () => turn(true));
+document.getElementById("turnPrev").addEventListener("click", () => turn(false));
+let tx = null, ty = null;
+const insideEl = document.getElementById("inside");
+insideEl.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+insideEl.addEventListener("touchend", e => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5) turn(dx < 0);
+}, {passive:true});
 
 /* Paralaje con el ratón */
 const moon = document.getElementById("moon"), L = ["l1","l2","l3"].map(id=>document.getElementById(id));
