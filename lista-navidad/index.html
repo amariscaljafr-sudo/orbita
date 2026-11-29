@@ -146,14 +146,14 @@ ul.wish{list-style:none;margin:0;padding:0}
 
 .box:focus-visible,.close:focus-visible,.seal:focus-visible,.orn:focus-visible,.more:focus-visible,.idea:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
 
-.count{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
-.cal{width:118px;background:#fffdf6;border-radius:10px;overflow:hidden;text-align:center;color:#1f2a44;box-shadow:0 12px 24px -14px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.06);transform:rotate(var(--r,-2deg));transition:transform .3s}
+.count{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px}
+.cal{width:100px;background:#fffdf6;border-radius:10px;overflow:hidden;text-align:center;color:#1f2a44;box-shadow:0 12px 24px -14px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.06);transform:rotate(var(--r,-2deg));transition:transform .3s}
 .cal:hover{transform:rotate(0) translateY(-3px)}
 .cal .top{position:relative;background:linear-gradient(180deg,var(--wax-hi),var(--wax));color:#fff1c4;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding:9px 0 7px}
 .cal .top::before,.cal .top::after{content:"";position:absolute;top:-5px;width:8px;height:14px;border-radius:4px;background:#2a2a2a}
 .cal .top::before{left:28px}.cal .top::after{right:28px}
-.cal b{display:block;font-family:var(--font-script);font-weight:400;font-size:62px;line-height:1.05;color:var(--velvet);padding-top:4px;font-variant-numeric:tabular-nums}
-.cal span{display:block;font-family:var(--font-hand);font-size:21px;line-height:1;padding:0 6px 12px;color:#64708a}
+.cal b{display:block;font-family:var(--font-script);font-weight:400;font-size:50px;line-height:1.05;color:var(--velvet);padding-top:4px;font-variant-numeric:tabular-nums}
+.cal span{display:block;font-family:var(--font-hand);font-size:18px;line-height:1;padding:0 6px 12px;color:#64708a}
 
 .spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:20;background:var(--gold-hi);box-shadow:0 0 8px var(--gold)}
 </style>
@@ -161,7 +161,6 @@ ul.wish{list-style:none;margin:0;padding:0}
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <div class="stage">
-  <div class="count" id="count" aria-label="Cuenta atrás"></div>
   <div class="card" id="card">
     <div class="tilt" id="tilt">
       <div class="inside" id="inside">
@@ -169,6 +168,7 @@ ul.wish{list-style:none;margin:0;padding:0}
           <div><span class="eyebrow">Navidad 2026</span><h2>Lista de regalos</h2></div>
           <button class="close" id="close" aria-label="Cerrar la tarjeta" title="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         </div>
+        <div class="count" id="count" aria-label="Cuenta atrás"></div>
         <ul class="wish" id="list"></ul>
         <p class="msg" id="msg" hidden></p>
       </div>
