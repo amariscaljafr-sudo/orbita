@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de adviento extremo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Dirección: cartel de combate navideño. Negro azulado, rojo fuego, oro y hielo; casillas grandes tipo ring, tipografía condensada. */
+  :root {
+    --negro: #0a0d18; --panel: #131829; --linea: #2a3252;
+    --rojo: #e0243c; --rojo-osc: #8f1426; --oro: #ffc43d; --hielo: #8fd3f4; --texto: #f4f1ea; --suave: #9aa3c0;
+    --verde: #3ddc84;
+    --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --cuerpo: "Barlow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--negro); }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: radial-gradient(110% 70% at 50% -10%, #2a0f1c 0%, var(--negro) 60%) fixed, var(--negro); color: var(--texto); font-family: var(--cuerpo); color-scheme: dark; padding: 22px 14px 48px; }
+  main { max-width: 480px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 18px; }
+  .sobre { font-family: var(--cond); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--hielo); font-size: .8rem; margin: 0 0 6px; }
+  h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .92; font-size: clamp(2.6rem, 13vw, 3.7rem); margin: 0; letter-spacing: .01em; text-wrap: balance; }
+  h1 span { color: var(--rojo); display: block; text-shadow: 0 0 24px rgba(224,36,60,.45); }
+  .lema { color: var(--suave); margin: 10px 0 0; font-size: .98rem; }
+  .barra { display: flex; align-items: center; gap: 10px; margin: 16px 0 14px; font-family: var(--cond); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .barra .pista { flex: 1; height: 8px; background: var(--panel); border-radius: 99px; overflow: hidden; border: 1px solid var(--linea); }
+  .barra .pista i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--rojo), var(--oro)); transition: width .4s; }
+  .herramientas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: .88rem; color: var(--suave); }
+  .herramientas label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  button { font: inherit; color: inherit; }
+  .btn-mini { background: transparent; border: 1px solid var(--linea); border-radius: 8px; padding: 7px 12px; color: var(--texto); cursor: pointer; }
+  .btn-mini:focus-visible, .caja:focus-visible, .opcion:focus-visible, .btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+  .rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .caja { position: relative; aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--oro); background: linear-gradient(160deg, var(--rojo) 0%, var(--rojo-osc) 100%); color: var(--texto); font-family: var(--display); font-size: 2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 0 #4b0a15, 0 10px 18px rgba(0,0,0,.4); transition: transform .12s; padding: 0; }
+  .caja:active { transform: translateY(3px); box-shadow: 0 3px 0 #4b0a15; }
+  .caja small { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-family: var(--cond); font-weight: 700; font-size: .7rem; letter-spacing: .12em; color: var(--oro); text-transform: uppercase; }
+  .caja.bloq { background: var(--panel); border-color: var(--linea); color: #4a5276; box-shadow: none; cursor: not-allowed; }
+  .caja.bloq small { color: #4a5276; }
+  .caja.hecho { background: var(--panel); border-color: var(--linea); box-shadow: none; color: var(--suave); }
+  .caja.hecho.doble { border-color: var(--verde); color: var(--verde); }
+  .caja.hecho.nada { border-color: #6a2a36; color: #c8546a; }
+  .caja.hecho.pend { border-color: var(--oro); color: var(--oro); }
+
+
+  .luces { position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 5; pointer-events: none; display: flex; justify-content: space-around; background: linear-gradient(#0a0d18 0 3px, transparent 3px); }
+  .luces i { width: 12px; height: 18px; border-radius: 50% 50% 55% 55%; margin-top: 4px; animation: parpadeo 1.8s infinite; box-shadow: 0 0 14px 3px currentColor; background: currentColor; }
+  .luces i:nth-child(4n+1) { color: #e0243c; } .luces i:nth-child(4n+2) { color: #ffc43d; animation-delay: .4s; } .luces i:nth-child(4n+3) { color: #3ddc84; animation-delay: .8s; } .luces i:nth-child(4n) { color: #8fd3f4; animation-delay: 1.2s; }
+  @keyframes parpadeo { 50% { opacity: .35; } }
+  #nieve { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  main, header { position: relative; z-index: 2; }
+  header { padding-top: 22px; }
+  .arbol { font-size: 2.2rem; margin: 0 0 4px; }
+  .caja:nth-child(even):not(.bloq):not(.hecho) { background: linear-gradient(160deg, #1f8a4c 0%, #0f4d2a 100%); box-shadow: 0 6px 0 #062a16, 0 10px 18px rgba(0,0,0,.4); }
+  .caja:nth-child(even):not(.bloq):not(.hecho):active { box-shadow: 0 3px 0 #062a16; }
+  .caja::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 7px; margin-left: -3.5px; background: rgba(255,196,61,.55); border-radius: 2px; }
+  .caja::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 7px; margin-top: -3.5px; background: rgba(255,196,61,.55); }
+  .caja.bloq::before, .caja.bloq::after, .caja.hecho::before, .caja.hecho::after { display: none; }
+  .caja span.n { position: relative; z-index: 2; background: var(--negro); border: 2px solid var(--oro); border-radius: 50%; width: 62%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .caja.bloq span.n, .caja.hecho span.n { background: none; border: 0; width: auto; aspect-ratio: auto; font-size: 2rem; }
+  .caja small { z-index: 2; }
+  .hoja { border-image: none; }
+  .hoja::before { content: "❄ ❅ ❆ ❄ ❅ ❆ ❄ ❅"; display: block; text-align: center; color: var(--hielo); opacity: .5; letter-spacing: .5em; font-size: .8rem; margin: -8px 0 10px; }
+  /* Ventana del día */
+  #velo { position: fixed; inset: 0; background: rgba(4,6,12,.82); display: none; align-items: flex-end; justify-content: center; z-index: 20; }
+  #velo.on { display: flex; }
+  .hoja { width: 100%; max-width: 520px; max-height: 94%; overflow-y: auto; background: var(--panel); border: 2px solid var(--oro); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 22px 18px 30px; animation: sube .28s ease-out; }
+  @keyframes sube { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cab .dia { font-family: var(--cond); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--hielo); font-size: .9rem; }
+  .cerrar { background: transparent; border: 1px solid var(--linea); border-radius: 50%; width: 38px; height: 38px; font-size: 1.3rem; cursor: pointer; line-height: 1; }
+  .etq { font-family: var(--cond); font-weight: 700; letter-spacing: .26em; text-transform: uppercase; font-size: .8rem; color: var(--suave); margin: 0 0 6px; }
+  .premio { font-family: var(--display); text-transform: uppercase; font-size: 2.2rem; line-height: 1; margin: 0 0 4px; text-wrap: balance; }
+  .premio.tachado { text-decoration: line-through; color: #7a3a47; text-decoration-thickness: 3px; }
+  .final { margin: 14px 0 0; padding: 14px; border-radius: 14px; text-align: center; }
+  .final.doble { background: rgba(61,220,132,.12); border: 2px solid var(--verde); }
+  .final.nada { background: rgba(224,36,60,.12); border: 2px solid var(--rojo); }
+  .final b { display: block; font-family: var(--display); font-size: 2.1rem; letter-spacing: .02em; text-transform: uppercase; line-height: 1; margin-bottom: 4px; }
+  .final.doble b { color: var(--verde); } .final.nada b { color: var(--rojo); }
+  .final .grande { font-family: var(--display); text-transform: uppercase; font-size: 1.5rem; margin: 6px 0 0; }
+  hr { border: 0; border-top: 1px dashed var(--linea); margin: 18px 0; }
+  .don h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.9rem; margin: 0 0 4px; color: var(--oro); }
+  .don p { margin: 0 0 12px; color: var(--suave); }
+  .tipos { display: grid; gap: 10px; }
+  .btn { display: block; width: 100%; text-align: left; background: var(--negro); border: 2px solid var(--linea); border-radius: 12px; padding: 14px 16px; cursor: pointer; }
+  .btn:hover { border-color: var(--oro); }
+  .btn strong { display: block; font-family: var(--cond); font-weight: 700; font-size: 1.25rem; letter-spacing: .06em; text-transform: uppercase; }
+  .btn span { color: var(--suave); font-size: .9rem; }
+  .btn.rojo { background: var(--rojo); border-color: var(--rojo); text-align: center; }
+  .btn.rojo strong { font-size: 1.15rem; }
+  .btn.verde { background: rgba(61,220,132,.14); border-color: var(--verde); text-align: center; }
+  .pregunta { font-family: var(--cond); font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin: 0 0 14px; }
+  .opciones { display: grid; gap: 9px; }
+  .opcion { text-align: left; background: var(--negro); border: 2px solid var(--linea); border-radius: 10px; padding: 12px 14px; cursor: pointer; font-size: 1.02rem; }
+  .opcion.ok { border-color: var(--verde); background: rgba(61,220,132,.14); }
+  .opcion.mal { border-color: var(--rojo); background: rgba(224,36,60,.14); }
+  .reto-txt { font-size: 1.12rem; line-height: 1.45; margin: 0 0 14px; }
+  .cron { text-align: center; margin: 4px 0 14px; }
+  .cron .num { font-family: var(--display); font-size: 4rem; line-height: 1; color: var(--hielo); }
+  .cron .num.fin { color: var(--rojo); }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nota { color: var(--suave); font-size: .82rem; margin: 12px 0 0; }
+  #confeti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+  .tembl { animation: temblor .45s; }
+  @keyframes temblor { 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) { .hoja, .tembl { animation: none; } #confeti { display: none; } .caja { transition: none; } }
+</style>
+</head>
+<body>
+<div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <p class="arbol" aria-hidden="true">🎄</p>
+    <p class="sobre">24 días · 24 premios · 24 apuestas</p>
+    <h1>Calendario de adviento <span>extremo</span></h1>
+    <p class="lema">Cada día, un regalo. Y la tentación de doblarlo… o perderlo todo.</p>
+  </header>
+  <div class="herramientas"><span>Una casilla al día. Sin trampas.</span><button class="btn-mini" id="resumen" type="button">Mi botín</button></div>
+  <div class="rejilla" id="rejilla"></div>
+</main>
+
+<div id="velo" role="dialog" aria-modal="true" aria-label="Casilla del día"><div class="hoja" id="hoja"></div></div>
+
+<script>
+/* ---------- CONTENIDO (edítalo aquí) ---------- */
+/* premio: lo que sale al abrir. doble: lo que se gana si aciertas el reto. */
+var PREMIOS = [
+  ["Un masaje de 30 minutos", "Un masaje de 1 hora"],
+  ["Tú eliges la película de esta noche", "Eliges la película y la cena"],
+  ["Decoramos juntos algo de Navidad", "Decoramos juntos y te regalamos lo que hagamos"],
+  ["Chocolate con churros invitado", "Chocolate con churros para los dos y sobremesa"],
+  ["Un día sin fregar los platos", "Dos días sin fregar los platos"],
+  ["Noche de pizza y manta", "Noche de pizza, manta y la peli que tú elijas"],
+  ["Una cena a tu elección", "Cena a tu elección con postre incluido"],
+  ["Un masaje de cuello y hombros de 10 minutos", "Un masaje de cuello y hombros de 20 minutos"],
+  ["Un abrazo de 30 segundos", "Un abrazo de 1 minuto"],
+  ["Una carta escrita a mano por nosotros", "Dos cartas: una para leer hoy y otra para guardar"],
+  ["Te preparo tu postre favorito", "Tu postre favorito y otro para llevar"],
+  ["10 minutos de masaje de pies", "20 minutos de masaje de pies"],
+  ["Salir a correr juntos", "Salir a correr juntos y desayuno después"],
+  ["El mando de la tele durante una noche", "El mando de la tele durante dos noches"],
+  ["Un día sin que te lleve la contraria", "Dos días sin que te lleve la contraria"],
+  ["Una tarde de cine en casa con palomitas", "Tarde de cine con palomitas, manta y dos pelis"],
+  ["Hago la compra por ti", "Hago la compra y la guardo en su sitio"],
+  ["Desayuno en la cama el finde del 19 y 20 de dic", "Dos desayunos en la cama: sábado 19 y domingo 20"],
+  ["Una comida a tu elección", "Comida a tu elección con sobremesa y café"],
+  ["Una tarde de videojuegos o juegos de mesa", "Una tarde entera de juegos"],
+  ["Un aperitivo invitado", "Aperitivo y vermut invitados"],
+  ["Una tarde de mimos: tú mandas", "Una tarde y una noche de mimos: tú mandas"],
+  ["Un regalo sorpresa", "Un regalo sorpresa más grande"],
+  ["EL GRAN PREMIO: una Nochebuena a tu gusto, con el menú que elijas", "EL GRAN PREMIO DOBLE: Nochebuena a tu gusto, con tu menú favorito y un brindis con lo que más te guste"]
+];
+
+/* cultura: pregunta, 4 opciones, índice de la correcta (0 a 3) */
+var CULTURA = [
+  ["¿Cuál es el planeta más grande del sistema solar?", ["Júpiter", "Saturno", "Marte", "Neptuno"], 0],
+  ["¿En qué año llegó el ser humano a la Luna?", ["1965", "1969", "1972", "1959"], 1],
+  ["¿Cuál es la capital de Australia?", ["Sídney", "Melbourne", "Canberra", "Perth"], 2],
+  ["¿Quién pintó el Guernica?", ["Dalí", "Goya", "Miró", "Picasso"], 3],
+  ["¿Cuántos huesos tiene el cuerpo humano adulto?", ["206", "180", "250", "312"], 0],
+  ["¿Cuál es el océano más grande del mundo?", ["Atlántico", "Pacífico", "Índico", "Ártico"], 1],
+  ["¿Cuántos jugadores tiene un equipo de fútbol en el campo?", ["10", "9", "11", "12"], 2],
+  ["¿Quién escribió Don Quijote de la Mancha?", ["Lope de Vega", "Quevedo", "Calderón", "Cervantes"], 3],
+  ["¿Qué elemento químico tiene el símbolo O?", ["Oxígeno", "Oro", "Osmio", "Ozono"], 0],
+  ["¿Cuál es el animal terrestre más rápido?", ["León", "Guepardo", "Caballo", "Avestruz"], 1],
+  ["¿En qué continente está Egipto?", ["Asia", "Europa", "África", "Oceanía"], 2],
+  ["¿Cuántos colores tiene el arcoíris?", ["5", "6", "8", "7"], 3],
+  ["¿Cuál es la capital de Suiza?", ["Berna", "Zúrich", "Ginebra", "Lugano"], 0],
+  ["¿Qué gas es el más abundante en el aire que respiramos?", ["Oxígeno", "Nitrógeno", "Dióxido de carbono", "Hidrógeno"], 1],
+  ["¿Quién fue el primer presidente de Estados Unidos?", ["Lincoln", "Jefferson", "Washington", "Adams"], 2],
+  ["¿Cuántos lados tiene un hexágono?", ["5", "8", "7", "6"], 3],
+  ["¿Cuál es el país más grande del mundo por superficie?", ["Rusia", "Canadá", "China", "Estados Unidos"], 0],
+  ["¿Qué planeta se conoce como el planeta rojo?", ["Venus", "Marte", "Mercurio", "Urano"], 1],
+  ["¿En qué año cayó el Muro de Berlín?", ["1979", "1985", "1989", "1991"], 2],
+  ["¿Qué metal es líquido a temperatura ambiente?", ["Plomo", "Estaño", "Cobre", "Mercurio"], 3],
+  ["¿Quién compuso Las cuatro estaciones?", ["Vivaldi", "Mozart", "Bach", "Beethoven"], 0],
+  ["¿Cuál es la montaña más alta del mundo sobre el nivel del mar?", ["K2", "Everest", "Mont Blanc", "Kilimanjaro"], 1],
+  ["¿Cuántos minutos dura un partido de fútbol, sin descuento?", ["80", "100", "90", "120"], 2],
+  ["Según la tradición, ¿en qué ciudad nació Jesús?", ["Nazaret", "Jerusalén", "Jericó", "Belén"], 3]
+];
+
+/* azar: [texto, segundos opcionales]. Lo juzga quien reta. */
+var AZAR = [
+  ["Nombra 5 países que empiecen por B en 20 segundos.", 20],
+  ["Nombra 5 animales que empiecen por M en 15 segundos.", 15],
+  ["Di 5 marcas de coches en 10 segundos.", 10],
+  ["Canta 10 segundos de un villancico, sin reírte.", 10],
+  ["Di 5 comidas italianas en 10 segundos.", 10],
+  ["Nombra 5 deportes distintos en 10 segundos.", 10],
+  ["Di 5 colores en inglés en 10 segundos.", 10],
+  ["Imita a un animal durante 10 segundos y que lo adivine el otro.", 10],
+  ["Nombra 5 ciudades españolas en 15 segundos.", 15],
+  ["Nombra 5 películas de Navidad en 20 segundos.", 20],
+  ["Nombra 5 frutas rojas en 10 segundos.", 10],
+  ["Di los meses del año al revés, de diciembre a enero, en 20 segundos.", 20],
+  ["Di 5 capitales europeas en 15 segundos.", 15],
+  ["Cuenta hacia atrás de 3 en 3, desde 60, en 15 segundos.", 15],
+  ["Nombra 5 cantantes españoles en 10 segundos.", 10],
+  ["Nombra 5 cosas de la cocina que empiecen por C en 15 segundos.", 15],
+  ["Di tu nombre completo al revés, letra a letra.", 0],
+  ["Nombra 5 instrumentos musicales en 10 segundos.", 10],
+  ["Nombra 5 huesos del cuerpo en 15 segundos.", 15],
+  ["Di una palabra para cada letra de NAVIDAD (N, A, V, I, D, A, D) en 20 segundos.", 20],
+  ["Nombra 5 verbos de cocina en 10 segundos.", 10],
+  ["Cuenta un chiste y haz reír al otro. Lo decide el otro.", 0],
+  ["Nombra los 8 planetas del sistema solar en 20 segundos.", 20],
+  ["Nombra 5 cosas que se ven en un belén en 10 segundos.", 10]
+];
+
+/* reto: [texto, segundos opcionales]. Contra quien te reta. */
+var RETO = [
+  ["Flexiones en 1 minuto. Gana quien haga más.", 60],
+  ["Plancha. Gana quien aguante más tiempo.", 0],
+  ["Sentadillas en 1 minuto. Gana quien haga más.", 60],
+  ["Pulso. Mejor de 3.", 0],
+  ["Piedra, papel o tijera. Mejor de 5.", 0],
+  ["Equilibrio a una pierna con los ojos cerrados. Gana quien aguante más.", 0],
+  ["Lucha de pulgares. Mejor de 3.", 0],
+  ["10 intentos de encestar bolas de papel en una papelera. Gana quien enceste más.", 0],
+  ["Sentadilla en la pared (silla invisible). Gana quien aguante más.", 0],
+  ["Abdominales en 1 minuto. Gana quien haga más.", 60],
+  ["Anda 10 pasos con un libro en la cabeza. Gana quien llegue sin que se caiga.", 0],
+  ["Carrera de 10 metros a la pata coja. Gana quien llegue primero.", 0],
+  ["Batalla de miradas sin parpadear. Gana quien aguante más.", 0],
+  ["Aguanta 30 segundos sin reírte mientras el otro te hace muecas.", 30],
+  ["Saltos de tijera en 30 segundos. Gana quien haga más.", 30],
+  ["5 lanzamientos de un cojín a un objetivo. Gana quien acierte más.", 0],
+  ["Di tres veces seguidas y rápido: Tres tristes tigres tragaban trigo en un trigal. Sin fallar.", 0],
+  ["Burpees en 30 segundos. Gana quien haga más.", 30],
+  ["Zancadas alternas en 1 minuto. Gana quien haga más.", 60],
+  ["Plancha lateral. Gana quien aguante más en cada lado.", 0],
+  ["Pulso con la mano izquierda. Mejor de 3.", 0],
+  ["Quien se ponga antes los zapatos y los ate bien.", 0],
+  ["Sentadillas con salto en 30 segundos. Gana quien haga más.", 30],
+  ["EL GRAN FINAL: pulso, plancha y flexiones. Gana quien gane 2 de las 3 pruebas.", 0]
+];
+
+/* ---------- LÓGICA ---------- */
+var AÑO = 2026, estado = {};
+function leer() { try { estado = JSON.parse(localStorage.getItem("adv-extremo") || "{}"); } catch (e) { estado = {}; } }
+function guardar() { try { localStorage.setItem("adv-extremo", JSON.stringify(estado)); } catch (e) {} }
+function disponible(d) { return new Date(AÑO, 11, d) <= new Date(); }
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+
+function pintarRejilla() {
+  var h = "", hechos = 0;
+  for (var d = 1; d <= 24; d++) {
+    var e = estado[d], cls = "caja", txt = d, peq = "";
+    if (e && e.res) { hechos++; cls += " hecho " + (e.res === "doble" ? "doble" : "nada"); txt = e.res === "doble" ? "x2" : "0"; peq = e.res === "doble" ? "doble" : "nada"; }
+    else if (e && e.abierto) { cls += " hecho pend"; txt = d; peq = "en juego"; }
+    else if (!disponible(d)) { cls += " bloq"; peq = d + " dic"; }
+    h += '<button class="' + cls + '" type="button" data-d="' + d + '" aria-label="Día ' + d + '">' + "<span class=\"n\">" + txt + "</span>" + (peq ? "<small>" + peq + "</small>" : "") + "</button>";
+  }
+  document.getElementById("rejilla").innerHTML = h;
+}
+
+var cronId = null;
+function parar() { if (cronId) { clearInterval(cronId); cronId = null; } }
+function abrirVelo() { document.getElementById("velo").classList.add("on"); }
+function cerrarVelo() { parar(); document.getElementById("velo").classList.remove("on"); pintarRejilla(); }
+
+function abrirDia(d) {
+  if (!disponible(d)) return;
+  var e = estado[d] || (estado[d] = {});
+  e.abierto = true; guardar();
+  vistaDia(d); abrirVelo();
+}
+
+function cabecera(d) {
+  return '<div class="cab"><span class="dia">Día ' + d + ' de 24</span><button class="cerrar" type="button" id="x" aria-label="Cerrar">×</button></div>';
+}
+
+function bloquePremio(d, e) {
+  var p = PREMIOS[d - 1];
+  if (e.res === "doble") return '<p class="etq">Premio final</p><p class="premio">' + esc(p[1]) + "</p>";
+  if (e.res === "nada") return '<p class="etq">Tu premio era</p><p class="premio tachado">' + esc(p[0]) + "</p>";
+  return '<p class="etq">Tu premio de hoy</p><p class="premio">' + esc(p[0]) + "</p>";
+}
+
+function vistaDia(d) {
+  parar();
+  var e = estado[d], hoja = document.getElementById("hoja"), h = cabecera(d) + bloquePremio(d, e);
+  if (e.res) {
+    h += resultadoHtml(d, e);
+  } else if (!e.tipo) {
+    h += '<hr><div class="don"><h2>Doble o nada</h2><p>Para quedarte el premio tienes que jugártelo. Elige tu reto. Una vez elegido, no hay vuelta atrás.</p><div class="tipos">' +
+      '<button class="btn" type="button" data-t="cultura"><strong>Cultura general</strong><span>Una pregunta con 4 respuestas. Aciertas y doblas.</span></button>' +
+      '<button class="btn" type="button" data-t="azar"><strong>Pregunta aleatoria</strong><span>Una prueba rápida de agilidad mental.</span></button>' +
+      '<button class="btn" type="button" data-t="reto"><strong>Reto contra mí</strong><span>Un duelo cara a cara. Gana quien lo supere.</span></button>' +
+      "</div></div>";
+  } else {
+    h += "<hr>" + vistaReto(d, e);
+  }
+  hoja.innerHTML = h;
+  document.getElementById("x").onclick = cerrarVelo;
+  hoja.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { e.tipo = b.getAttribute("data-t"); guardar(); vistaDia(d); }; });
+  hoja.querySelectorAll("[data-o]").forEach(function (b) { b.onclick = function () { responder(d, +b.getAttribute("data-o"), hoja); }; });
+  hoja.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { cerrarRes(d, b.getAttribute("data-r")); }; });
+  var c = document.getElementById("cron-ini"); if (c) c.onclick = function () { cronometro(+c.getAttribute("data-s")); };
+}
+
+function ordenOpc(d) { var o = [0, 1, 2, 3], s = d * 7 + 3; o.sort(function (a, b) { return ((a * s) % 5) - ((b * s) % 5) || a - b; }); return o; }
+
+function vistaReto(d, e) {
+  var h = "";
+  if (e.tipo === "cultura") {
+    var q = CULTURA[d - 1], ord = ordenOpc(d);
+    h += '<p class="etq">Cultura general</p><p class="pregunta">' + esc(q[0]) + '</p><div class="opciones">';
+    ord.forEach(function (i) { h += '<button class="opcion" type="button" data-o="' + i + '">' + esc(q[1][i]) + "</button>"; });
+    h += "</div>";
+  } else {
+    var t = e.tipo === "azar" ? AZAR[d - 1] : RETO[d - 1];
+    h += '<p class="etq">' + (e.tipo === "azar" ? "Pregunta aleatoria" : "Reto contra mí") + '</p><p class="reto-txt">' + esc(t[0]) + "</p>";
+    if (t[1]) h += '<div class="cron"><div class="num" id="num">' + t[1] + '</div><button class="btn-mini" type="button" id="cron-ini" data-s="' + t[1] + '">Empezar cronómetro</button></div>';
+    h += '<p class="etq">Resultado (lo confirma quien reta)</p><div class="fila"><button class="btn verde" type="button" data-r="doble"><strong>' + (e.tipo === "azar" ? "Lo ha logrado" : "Ha ganado") + '</strong></button><button class="btn rojo" type="button" data-r="nada"><strong>' + (e.tipo === "azar" ? "No lo ha logrado" : "Ha perdido") + "</strong></button></div>";
+    if (e.tipo === "reto") h += '<p class="nota">Calentad antes de hacer cualquier ejercicio.</p>';
+  }
+  return h;
+}
+
+function responder(d, i, hoja) {
+  var q = CULTURA[d - 1];
+  hoja.querySelectorAll("[data-o]").forEach(function (b) {
+    var k = +b.getAttribute("data-o"); b.disabled = true;
+    if (k === q[2]) b.classList.add("ok"); else if (k === i) b.classList.add("mal");
+  });
+  setTimeout(function () { cerrarRes(d, i === q[2] ? "doble" : "nada"); }, 1100);
+}
+
+function cerrarRes(d, res) {
+  parar(); estado[d].res = res; guardar(); vistaDia(d);
+  if (res === "doble") lanzarConfeti(); else { var h = document.getElementById("hoja"); h.classList.remove("tembl"); void h.offsetWidth; h.classList.add("tembl"); }
+}
+
+function resultadoHtml(d, e) {
+  if (e.res === "doble") return '<div class="final doble"><b>¡Doble!</b>Has ganado el doble. Te llevas el premio final.</div>';
+  return '<div class="final nada"><b>Nada</b>Esta vez te quedas sin premio. Mañana, otra casilla.</div>';
+}
+
+function cronometro(s) {
+  parar();
+  var n = document.getElementById("num"); n.classList.remove("fin"); var r = s; n.textContent = r;
+  cronId = setInterval(function () { r--; n.textContent = Math.max(r, 0); if (r <= 0) { n.classList.add("fin"); n.textContent = "0"; parar(); } }, 1000);
+}
+
+function verResumen() {
+  var gan = [], per = [], pend = [];
+  for (var d = 1; d <= 24; d++) { var e = estado[d]; if (!e) continue; if (e.res === "doble") gan.push(d); else if (e.res === "nada") per.push(d); else if (e.abierto) pend.push(d); }
+  var h = '<div class="cab"><span class="dia">Resumen</span><button class="cerrar" type="button" id="x" aria-label="Cerrar">×</button></div>';
+  h += '<p class="premio">Mi botín</p>';
+  function lista(tit, arr, ver) { if (!arr.length) return ""; var s = '<hr><p class="etq">' + tit + "</p>"; arr.forEach(function (d) { s += '<p style="margin:0 0 8px"><b>Día ' + d + ":</b> " + esc(PREMIOS[d - 1][ver]) + "</p>"; }); return s; }
+  h += lista("Ganado a lo grande (doble)", gan, 1) + lista("En juego (reto sin terminar)", pend, 0) + lista("Perdido (nada)", per, 0);
+  if (!gan.length && !per.length && !pend.length) h += '<p style="color:var(--suave)">Todavía no has abierto ninguna casilla.</p>';
+  h += '<hr><button class="btn-mini" type="button" id="reset">Reiniciar calendario</button>';
+  var hoja = document.getElementById("hoja"); hoja.innerHTML = h;
+  document.getElementById("x").onclick = cerrarVelo;
+  document.getElementById("reset").onclick = function () { if (confirm("¿Borrar todo el progreso?")) { estado = {}; guardar(); cerrarVelo(); } };
+  abrirVelo();
+}
+
+/* confeti sencillo */
+function lanzarConfeti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.getElementById("confeti"), x = c.getContext("2d"), d = devicePixelRatio || 1;
+  c.width = innerWidth * d; c.height = innerHeight * d;
+  var cols = ["#ffc43d", "#e0243c", "#8fd3f4", "#3ddc84", "#ffffff"], ps = [];
+  for (var i = 0; i < 140; i++) ps.push({ x: Math.random() * c.width, y: -Math.random() * c.height * .4, v: (Math.random() * 3 + 2) * d, g: Math.random() * 6.28, r: (Math.random() * 6 + 4) * d, c: cols[i % 5] });
+  var f = 0;
+  (function paso() {
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(function (p) { p.y += p.v; p.g += .12; p.x += Math.sin(p.g) * 1.6 * d; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.r, p.r * .6); });
+    if (++f < 150) requestAnimationFrame(paso); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+document.getElementById("rejilla").addEventListener("click", function (ev) { var b = ev.target.closest(".caja"); if (b && !b.classList.contains("bloq")) abrirDia(+b.getAttribute("data-d")); });
+document.getElementById("resumen").addEventListener("click", verResumen);
+document.getElementById("velo").addEventListener("click", function (ev) { if (ev.target.id === "velo") cerrarVelo(); });
+addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrarVelo(); });
+
+/* nieve */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.getElementById("nieve"), x = c.getContext("2d"), d = devicePixelRatio || 1, fs = [];
+  function tam() { c.width = innerWidth * d; c.height = innerHeight * d; }
+  tam(); addEventListener("resize", tam);
+  for (var i = 0; i < 70; i++) fs.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2.4 + .8, v: Math.random() * .0012 + .0006, o: Math.random() * 6.28 });
+  (function paso() {
+    x.clearRect(0, 0, c.width, c.height); x.fillStyle = "rgba(255,255,255,.8)";
+    fs.forEach(function (f) { f.y += f.v; f.o += .01; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      x.beginPath(); x.arc((f.x + Math.sin(f.o) * .015) * c.width, f.y * c.height, f.r * d, 0, 6.28); x.fill(); });
+    requestAnimationFrame(paso);
+  })();
+})();
+leer(); pintarRejilla();
+</script>
+</body>
+</html>
