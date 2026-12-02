@@ -6,7 +6,7 @@
 <title>Vales de Navidad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;1,400&family=Caveat:wght@500;700&family=Anton&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
   /* Dirección: noche navideña (burdeos, pino o azul según el vale), oro viejo y nieve; un vale tipo entrada por pantalla */
   :root {
@@ -57,6 +57,48 @@
   .inicio h1 { color: var(--crema); font-size: 2.6rem; }
   .inicio p { color: rgba(251,243,226,.75); line-height: 1.6; }
 
+
+  /* Doble o nada */
+  .vale.pendiente .canje { display: none; }
+  .vale.perdido h1, .vale.perdido .sub, .vale.perdido .texto { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .55; }
+  .vale.perdido .canje { display: none; }
+  .vale.perdido .sello { display: block; }
+  .vale.doble { outline-color: #3ddc84; }
+  .dn { width: 100%; background: #0a0d18; border: 2px solid #ffc43d; border-radius: 18px; padding: 20px 18px 22px; color: #f4f1ea; font-family: "Barlow", system-ui, sans-serif; text-align: left; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+  .dn * { box-sizing: border-box; }
+  .dn .dn-sobre { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; font-size: .78rem; color: #8fd3f4; margin: 0 0 4px; }
+  .dn h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 2.4rem; line-height: .95; margin: 0 0 6px; color: #ffc43d; text-wrap: balance; }
+  .dn h2 span { color: #e0243c; }
+  .dn p { margin: 0 0 12px; color: #9aa3c0; line-height: 1.45; }
+  .dn .dn-tipos { display: grid; gap: 10px; }
+  .dn button { font: inherit; color: inherit; cursor: pointer; }
+  .dn .dn-btn { display: block; width: 100%; text-align: left; background: #131829; border: 2px solid #2a3252; border-radius: 12px; padding: 13px 15px; }
+  .dn .dn-btn strong { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.2rem; letter-spacing: .06em; text-transform: uppercase; color: #f4f1ea; }
+  .dn .dn-btn span { color: #9aa3c0; font-size: .9rem; }
+  .dn .dn-btn:focus-visible, .dn .dn-op:focus-visible, .dn .dn-mini:focus-visible { outline: 3px solid #ffc43d; outline-offset: 2px; }
+  .dn .dn-q { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.15; color: #f4f1ea; margin: 0 0 12px; }
+  .dn .dn-etq { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; font-size: .76rem; color: #9aa3c0; margin: 0 0 6px; }
+  .dn .dn-ops { display: grid; gap: 9px; }
+  .dn .dn-op { text-align: left; background: #131829; border: 2px solid #2a3252; border-radius: 10px; padding: 12px 14px; font-size: 1rem; color: #f4f1ea; }
+  .dn .dn-op.ok { border-color: #3ddc84; background: rgba(61,220,132,.14); }
+  .dn .dn-op.mal { border-color: #e0243c; background: rgba(224,36,60,.14); }
+  .dn .dn-cron { text-align: center; margin: 4px 0 12px; }
+  .dn .dn-num { font-family: "Anton", sans-serif; font-size: 3.6rem; line-height: 1; color: #8fd3f4; }
+  .dn .dn-num.fin { color: #e0243c; }
+  .dn .dn-mini { background: transparent; border: 1px solid #2a3252; border-radius: 8px; padding: 7px 12px; color: #f4f1ea; }
+  .dn .dn-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dn .dn-res { border-radius: 10px; padding: 12px 10px; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: .05em; text-transform: uppercase; }
+  .dn .dn-res.v { background: rgba(61,220,132,.14); border: 2px solid #3ddc84; }
+  .dn .dn-res.r { background: #e0243c; border: 2px solid #e0243c; }
+  .dn .dn-fin { border-radius: 14px; padding: 14px; text-align: center; }
+  .dn .dn-fin.doble { background: rgba(61,220,132,.12); border: 2px solid #3ddc84; }
+  .dn .dn-fin.nada { background: rgba(224,36,60,.12); border: 2px solid #e0243c; }
+  .dn .dn-fin b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 2rem; text-transform: uppercase; line-height: 1; margin-bottom: 4px; }
+  .dn .dn-fin.doble b { color: #3ddc84; } .dn .dn-fin.nada b { color: #e0243c; }
+  .dn .dn-fin p { margin: 0; color: #f4f1ea; }
+  #confeti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+  @media (prefers-reduced-motion: reduce) { #confeti { display: none; } }
+
   /* Álbum de viaje */
   .album { max-width: 460px; gap: 30px; }
   .album h1 { color: var(--crema); font-size: 3.1rem; text-align: center; margin: 0; }
@@ -81,6 +123,7 @@
 </head>
 <body>
 <canvas id="nieve" aria-hidden="true"></canvas>
+<canvas id="confeti" aria-hidden="true"></canvas>
 <main id="app"></main>
 <script>
 /* Cada vale se abre con su código en la dirección: ...#codigo */
@@ -164,6 +207,108 @@ addEventListener("keydown", function (e) {
   if (e.key === "ArrowLeft") lbMostrar(lbIdx - 1);
   if (e.key === "ArrowRight") lbMostrar(lbIdx + 1);
 });
+
+/* ---------- Doble o nada (solo en algunos vales) ---------- */
+var DN = {
+  r6c5: { doble: { titulo: "Dos comidas", sub: "cocinadas por nosotros", texto: "Has doblado el premio. Elige los dos platos que más te apetezcan y nos encargamos nosotros de los fogones y de los platos.", extra: ["Menús", "Los dos, los eliges tú"] } },
+  g7s2: { doble: { titulo: "Dos cenas", sub: "cocinadas por nosotros", texto: "Has doblado el premio. Los dos menús los eliges tú. Mesa puesta y velas, por si acaso.", extra: ["Menús", "Los dos, los eliges tú"] } },
+  n9h3: { doble: { titulo: "Dos días sin quejas", sub: "a tu entera disposición", texto: "Has doblado el premio. Durante dos días enteros hacemos lo que nos pidas: recados, ayuda, lo que haga falta. Sin rechistar.", cuando: "Tú eliges los días", extra: ["Quejas", "Cero, por duplicado"] } },
+  s8c1: { doble: { titulo: "Dos mini regalos más", sub: "porque con uno no basta", texto: "Has doblado el premio. Dos regalitos pequeños, elegidos con cariño. Te los damos en persona y sin pistas.", extra: ["Regalos", "Dos sorpresas"] } }
+};
+var DN_CULT = [
+  ["¿Cuál es el río más largo de Europa?", ["Volga", "Danubio", "Rin", "Dniéper"], 0],
+  ["¿En qué año se hundió el Titanic?", ["1905", "1912", "1914", "1921"], 1],
+  ["¿Cuál es la capital de Turquía?", ["Estambul", "Esmirna", "Ankara", "Bursa"], 2],
+  ["¿Quién pintó La persistencia de la memoria, el cuadro de los relojes blandos?", ["Magritte", "Miró", "Max Ernst", "Dalí"], 3],
+  ["¿Cuál es el hueso más largo del cuerpo humano?", ["Fémur", "Tibia", "Húmero", "Peroné"], 0],
+  ["¿Quién escribió Cien años de soledad?", ["Vargas Llosa", "García Márquez", "Cortázar", "Borges"], 1],
+  ["¿Cuál es la capital de Nueva Zelanda?", ["Auckland", "Christchurch", "Wellington", "Queenstown"], 2],
+  ["¿En qué año cayó el Muro de Berlín?", ["1979", "1985", "1991", "1989"], 3],
+  ["¿Quién esculpió el David de Florencia?", ["Miguel Ángel", "Donatello", "Bernini", "Rodin"], 0],
+  ["¿Cuál es el desierto más grande del mundo, contando los polares?", ["Sahara", "Antártico", "Gobi", "Arábigo"], 1]
+];
+var DN_AZAR = [
+  ["Nombra 5 países que empiecen por B en 20 segundos.", 20],
+  ["Di 5 capitales europeas en 15 segundos.", 15],
+  ["Nombra 5 películas de Navidad en 20 segundos.", 20],
+  ["Di los meses del año al revés, de diciembre a enero, en 20 segundos.", 20],
+  ["Nombra los 8 planetas del sistema solar en 20 segundos.", 20],
+  ["Cuenta hacia atrás de 3 en 3, desde 60, en 15 segundos.", 15]
+];
+var DN_RETO = [
+  ["Pulso contra Alex o Noa. Mejor de 3.", 0],
+  ["Piedra, papel o tijera. Mejor de 5.", 0],
+  ["Lucha de pulgares. Mejor de 3.", 0],
+  ["10 intentos de encestar bolas de papel en una papelera. Gana quien enceste más.", 0],
+  ["Equilibrio a una pierna con los ojos cerrados. Gana quien aguante más.", 0],
+  ["Trabalenguas: Tres tristes tigres tragaban trigo en un trigal. Tres veces seguidas y sin fallar.", 0]
+];
+var dnCron = null;
+function dnParar() { if (dnCron) { clearInterval(dnCron); dnCron = null; } }
+function dnLeer(k) { try { return JSON.parse(localStorage.getItem("dn-" + k) || "{}"); } catch (e) { return {}; } }
+function dnGuardar(k, e) { try { localStorage.setItem("dn-" + k, JSON.stringify(e)); } catch (x) {} }
+function dnEsc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+function dnConfeti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.getElementById("confeti"), x = c.getContext("2d"), d = devicePixelRatio || 1;
+  c.width = innerWidth * d; c.height = innerHeight * d;
+  var cols = ["#ffc43d", "#e0243c", "#8fd3f4", "#3ddc84", "#ffffff"], ps = [], f = 0;
+  for (var i = 0; i < 140; i++) ps.push({ x: Math.random() * c.width, y: -Math.random() * c.height * .4, v: (Math.random() * 3 + 2) * d, g: Math.random() * 6.28, r: (Math.random() * 6 + 4) * d, c: cols[i % 5] });
+  (function paso() {
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(function (p) { p.y += p.v; p.g += .12; p.x += Math.sin(p.g) * 1.6 * d; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.r, p.r * .6); });
+    if (++f < 150) requestAnimationFrame(paso); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+function dnIniciar(k, el) {
+  var e = dnLeer(k), cont = document.getElementById("dn"), v = VALES[k];
+  function aplicar() {
+    el.classList.remove("pendiente", "perdido", "doble");
+    var sello = el.querySelector(".sello");
+    if (e.res === "doble") {
+      var d = DN[k].doble; el.classList.add("doble");
+      el.querySelector("h1").textContent = d.titulo; el.querySelector(".sub").textContent = d.sub; el.querySelector(".texto").textContent = d.texto;
+      var dd = el.querySelectorAll(".detalle dd"), dt = el.querySelectorAll(".detalle dt");
+      if (d.cuando) dd[0].textContent = d.cuando; dt[1].textContent = d.extra[0]; dd[1].textContent = d.extra[1];
+      if (sello && el.classList.contains("usado")) sello.textContent = "CANJEADO";
+    } else if (e.res === "nada") { el.classList.add("perdido"); if (sello) sello.textContent = "SIN PREMIO"; }
+    else el.classList.add("pendiente");
+  }
+  function pintarDN() {
+    dnParar(); aplicar(); var h = "";
+    if (e.res === "doble") h = '<p class="dn-sobre">Doble o nada</p><div class="dn-fin doble"><b>¡Doble!</b><p>Reto superado. El vale de arriba vale por dos.</p></div>';
+    else if (e.res === "nada") h = '<p class="dn-sobre">Doble o nada</p><div class="dn-fin nada"><b>Nada</b><p>Esta vez no ha podido ser. Feliz Navidad igualmente.</p></div>';
+    else if (!e.tipo) h = '<p class="dn-sobre">Antes de canjearlo</p><h2>Doble <span>o nada</span></h2><p>Para quedarte el vale hay que jugárselo. Si superas el reto, vale por dos. Si no, nada. Elige el reto: una vez elegido, no hay vuelta atrás.</p><div class="dn-tipos">' +
+      '<button class="dn-btn" type="button" data-t="cultura"><strong>Cultura general</strong><span>Una pregunta con 4 respuestas.</span></button>' +
+      '<button class="dn-btn" type="button" data-t="azar"><strong>Pregunta aleatoria</strong><span>Una prueba rápida de agilidad mental.</span></button>' +
+      '<button class="dn-btn" type="button" data-t="reto"><strong>Reto contra Alex y Noa</strong><span>Un duelo cara a cara.</span></button></div>';
+    else if (e.tipo === "cultura") {
+      var q = DN_CULT[e.q]; h = '<p class="dn-sobre">Doble o nada · Cultura general</p><p class="dn-q">' + dnEsc(q[0]) + '</p><div class="dn-ops">';
+      q[1].forEach(function (o, i) { h += '<button class="dn-op" type="button" data-o="' + i + '">' + dnEsc(o) + '</button>'; });
+      h += '</div>';
+    } else {
+      var t = (e.tipo === "azar" ? DN_AZAR : DN_RETO)[e.q];
+      h = '<p class="dn-sobre">Doble o nada · ' + (e.tipo === "azar" ? "Pregunta aleatoria" : "Reto contra Alex y Noa") + '</p><p class="dn-q">' + dnEsc(t[0]) + '</p>';
+      if (t[1]) h += '<div class="dn-cron"><div class="dn-num" id="dn-num">' + t[1] + '</div><button class="dn-mini" type="button" id="dn-ini" data-s="' + t[1] + '">Empezar cronómetro</button></div>';
+      h += '<p class="dn-etq">Resultado (lo confirman Alex y Noa)</p><div class="dn-fila"><button class="dn-res v" type="button" data-r="doble">' + (e.tipo === "azar" ? "Lo ha logrado" : "Ha ganado") + '</button><button class="dn-res r" type="button" data-r="nada">' + (e.tipo === "azar" ? "No lo ha logrado" : "Ha perdido") + '</button></div>';
+    }
+    cont.innerHTML = '<div class="dn">' + h + '</div>';
+    cont.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { e.tipo = b.getAttribute("data-t"); var n = e.tipo === "cultura" ? DN_CULT.length : e.tipo === "azar" ? DN_AZAR.length : DN_RETO.length; e.q = Math.floor(Math.random() * n); dnGuardar(k, e); pintarDN(); }; });
+    cont.querySelectorAll("[data-o]").forEach(function (b) { b.onclick = function () {
+      var q = DN_CULT[e.q], i = +b.getAttribute("data-o");
+      cont.querySelectorAll("[data-o]").forEach(function (c) { var j = +c.getAttribute("data-o"); c.disabled = true; if (j === q[2]) c.classList.add("ok"); else if (j === i) c.classList.add("mal"); });
+      setTimeout(function () { terminar(i === q[2] ? "doble" : "nada"); }, 1100);
+    }; });
+    cont.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { terminar(b.getAttribute("data-r")); }; });
+    var ci = document.getElementById("dn-ini");
+    if (ci) ci.onclick = function () {
+      dnParar(); var n = document.getElementById("dn-num"), r = +ci.getAttribute("data-s"); n.classList.remove("fin"); n.textContent = r;
+      dnCron = setInterval(function () { r--; n.textContent = Math.max(r, 0); if (r <= 0) { n.classList.add("fin"); dnParar(); } }, 1000);
+    };
+  }
+  function terminar(res) { dnParar(); e.res = res; dnGuardar(k, e); pintarDN(); if (res === "doble") dnConfeti(); }
+  pintarDN();
+}
 function pintar() {
   var k = location.hash.replace("#", ""), v = VALES[k], app = document.getElementById("app");
   app.className = "";
@@ -180,10 +325,11 @@ function pintar() {
     '<dl class="detalle"><div><dt>Cuándo</dt><dd>' + v.cuando + '</dd></div><div><dt>' + v.extra[0] + '</dt><dd>' + v.extra[1] + '</dd></div></dl>' +
     '<p class="firma">Con cariño, Alex y Noa</p>' +
     '<button class="canje" id="canje" type="button">Marcar como canjeado</button><div class="sello" aria-hidden="true">CANJEADO</div></section>' +
-    '<p class="pie">Este vale se canjea en persona.</p>';
+    '<div id="dn"></div><p class="pie">Este vale se canjea en persona.</p>';
   var el = document.getElementById("vale");
   if (guardado(k) === "1") el.classList.add("usado");
   document.getElementById("canje").addEventListener("click", function () { el.classList.add("usado"); guardado(k, "1"); });
+  if (DN[k]) dnIniciar(k, el);
 }
 addEventListener("hashchange", pintar); pintar();
 
