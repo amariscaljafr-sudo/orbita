@@ -359,7 +359,7 @@ function avisoVale(k) {
   try { ini = localStorage.getItem("abierto-" + k); if (!ini) { ini = hoy.toISOString(); localStorage.setItem("abierto-" + k, ini); } } catch (e) { ini = hoy.toISOString(); }
   var f = new Date(ini); f.setDate(f.getDate() + 30);
   var txt = f.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
-  return '<div class="aviso"><b>Antes de nada</b>Los vales son <strong>acumulables</strong>: puedes guardarlos y canjearlos cuando quieras, incluso varios a la vez. Tienes <strong>30 días desde hoy</strong> para usarlo: válido hasta el <strong>' + txt + '</strong>.</div>';
+  return '<div class="aviso"><b>Antes de nada</b>Los vales son <strong>acumulables</strong>: puedes guardarlos y canjearlos cuando quieras, incluso varios a la vez. Tienes <strong>30 días desde hoy</strong> para usarlo: válido hasta el <strong>' + txt + '</strong>. <strong>Es completamente obligatorio usarlos.</strong></div>';
 }
 function pintar() {
   var k = location.hash.replace("#", ""), v = VALES[k], app = document.getElementById("app");
