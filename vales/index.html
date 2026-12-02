@@ -152,6 +152,10 @@
   .album h1 { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 2.8rem; color: #f4f1ea; }
   .album .intro { font-family: "Barlow Condensed", sans-serif; font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ac); }
   .album .cierre .firma { color: #ffc43d; }
+
+  .aviso { margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: #0a0d18; border: 1px solid #2a3252; border-left: 4px solid #ffc43d; text-align: left; color: #cfd4e6; font-size: .92rem; line-height: 1.45; }
+  .aviso b { color: #ffc43d; font-family: "Barlow Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .aviso strong { color: #f4f1ea; }
 </style>
 </head>
 <body>
@@ -349,6 +353,14 @@ function dnIniciar(k, el) {
   function terminar(res) { dnParar(); e.res = res; dnGuardar(k, e); pintarDN(); if (res === "doble") dnConfeti(); }
   pintarDN();
 }
+
+function avisoVale(k) {
+  var hoy = new Date(), ini = null;
+  try { ini = localStorage.getItem("abierto-" + k); if (!ini) { ini = hoy.toISOString(); localStorage.setItem("abierto-" + k, ini); } } catch (e) { ini = hoy.toISOString(); }
+  var f = new Date(ini); f.setDate(f.getDate() + 30);
+  var txt = f.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+  return '<div class="aviso"><b>Antes de nada</b>Los vales son <strong>acumulables</strong>: puedes guardarlos y canjearlos cuando quieras, incluso varios a la vez. Tienes <strong>30 días desde hoy</strong> para usarlo: válido hasta el <strong>' + txt + '</strong>.</div>';
+}
 function pintar() {
   var k = location.hash.replace("#", ""), v = VALES[k], app = document.getElementById("app");
   app.className = "";
@@ -365,7 +377,7 @@ function pintar() {
     '<dl class="detalle"><div><dt>Cuándo</dt><dd>' + v.cuando + '</dd></div><div><dt>' + v.extra[0] + '</dt><dd>' + v.extra[1] + '</dd></div></dl>' +
     '<p class="firma">Con cariño, Alex y Noa</p>' +
     '<button class="canje" id="canje" type="button">Marcar como canjeado</button><div class="sello" aria-hidden="true">CANJEADO</div></section>' +
-    '<div id="dn"></div><p class="pie">Este vale se canjea en persona.</p>';
+    '<div id="dn"></div>' + avisoVale(k) + '<p class="pie">Este vale se canjea en persona.</p>';
   var el = document.getElementById("vale");
   if (guardado(k) === "1") el.classList.add("usado");
   document.getElementById("canje").addEventListener("click", function () { el.classList.add("usado"); guardado(k, "1"); });
