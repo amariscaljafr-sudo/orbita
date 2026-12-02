@@ -119,9 +119,43 @@
   #lb button:focus-visible { outline: 3px solid var(--oro); }
   #lb .cerrar { top: 14px; right: 14px; } #lb .ant { left: 10px; top: 50%; margin-top: -23px; } #lb .sig { right: 10px; top: 50%; margin-top: -23px; }
   @media (prefers-reduced-motion: reduce) { #nieve { display: none; } }
+
+  /* ===== Estética moderna (igual que el calendario extremo) ===== */
+  html { background: #0a0d18; }
+  [data-tema="burdeos"] { --tono: #2a0f1c; --ac: #e0243c; --ac-t: #fff; }
+  [data-tema="pino"] { --tono: #0c2a1c; --ac: #3ddc84; --ac-t: #06210f; }
+  [data-tema="azul"] { --tono: #0f1d3d; --ac: #8fd3f4; --ac-t: #06142b; }
+  body { --tono: #2a0f1c; --ac: #e0243c; --ac-t: #fff; background: radial-gradient(110% 70% at 50% -10%, var(--tono) 0%, #0a0d18 62%) fixed, #0a0d18; font-family: "Barlow", system-ui, sans-serif; padding-top: 52px; }
+  .luces { position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 5; pointer-events: none; display: flex; justify-content: space-around; }
+  .luces i { width: 12px; height: 18px; border-radius: 50% 50% 55% 55%; margin-top: 4px; animation: parpadeo 1.8s infinite; box-shadow: 0 0 14px 3px currentColor; background: currentColor; }
+  .luces i:nth-child(4n+1) { color: #e0243c; } .luces i:nth-child(4n+2) { color: #ffc43d; animation-delay: .4s; } .luces i:nth-child(4n+3) { color: #3ddc84; animation-delay: .8s; } .luces i:nth-child(4n) { color: #8fd3f4; animation-delay: 1.2s; }
+  @keyframes parpadeo { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .luces i { animation: none; } }
+  .estrella { fill: #ffc43d; }
+  .saludo { font-family: "Barlow Condensed", sans-serif; font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .24em; font-size: 1rem; color: #ffc43d; }
+  .vale { background: #131829; color: #f4f1ea; border-radius: 18px; outline: 2px solid #ffc43d; outline-offset: -9px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  .vale::before, .vale::after { background: #0a0d18; }
+  .etiqueta { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .32em; color: #8fd3f4; }
+  h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 2.9rem; line-height: .98; color: #f4f1ea; letter-spacing: .01em; }
+  .sub { font-family: "Barlow Condensed", sans-serif; font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 1.35rem; color: var(--ac); }
+  .linea { border-top: 1.5px dashed rgba(255,255,255,.22); }
+  .texto { color: #cfd4e6; font-size: 1.05rem; line-height: 1.55; }
+  .detalle div { background: #0a0d18; border: 1px solid #2a3252; }
+  .detalle dt { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: #8fd3f4; letter-spacing: .2em; }
+  .detalle dd { color: #f4f1ea; }
+  .firma { font-family: "Caveat", cursive; font-style: normal; font-weight: 700; font-size: 2rem; color: #ffc43d; }
+  .canje { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 1rem; background: var(--ac); color: var(--ac-t); border-radius: 10px; padding: 12px 24px; }
+  .sello { font-family: "Anton", sans-serif; border-color: var(--ac); color: var(--ac); font-size: 1.2rem; letter-spacing: .08em; }
+  .pie { color: #9aa3c0; font-style: normal; }
+  .inicio h1 { color: #f4f1ea; }
+  .inicio p { color: #9aa3c0; }
+  .album h1 { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 2.8rem; color: #f4f1ea; }
+  .album .intro { font-family: "Barlow Condensed", sans-serif; font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ac); }
+  .album .cierre .firma { color: #ffc43d; }
 </style>
 </head>
 <body>
+<div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <canvas id="nieve" aria-hidden="true"></canvas>
 <canvas id="confeti" aria-hidden="true"></canvas>
 <main id="app"></main>
