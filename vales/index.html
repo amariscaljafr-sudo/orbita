@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vales de Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Dirección: noche navideña (burdeos, pino o azul según el vale), oro viejo y nieve; un vale tipo entrada por pantalla */
+  :root {
+    --noche: #3a0a12; --noche-2: #1f050a;
+    --oro: #e0b852; --crema: #fbf3e2;
+    --acento: #8b1a28; --tinta: #4a1018; --pino: #14402f;
+    --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --cuerpo: "Lora", Georgia, serif;
+  }
+  [data-tema="pino"] { --noche: #0f3a2a; --noche-2: #06201a; --acento: #14402f; --tinta: #10281f; --pino: #14402f; }
+  [data-tema="azul"] { --noche: #16264d; --noche-2: #0a1230; --acento: #1c3470; --tinta: #14213f; --pino: #1c3470; }
+  * { box-sizing: border-box; }
+  html { background: var(--noche-2); }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, var(--noche) 0%, var(--noche-2) 100%) fixed, var(--noche-2);
+    color: var(--crema); font-family: var(--cuerpo);
+    display: flex; justify-content: center; padding: 28px 16px 40px; color-scheme: dark;
+  }
+  #nieve { position: fixed; inset: 0; pointer-events: none; }
+  main { position: relative; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .estrella { width: 34px; height: 34px; fill: var(--oro); }
+  .saludo { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.35rem; color: var(--oro); margin: 0; text-align: center; }
+  .vale {
+    position: relative; width: 100%; background: var(--crema); color: var(--tinta);
+    border-radius: 18px; padding: 34px 26px 28px; text-align: center;
+    box-shadow: 0 18px 50px rgba(0,0,0,.45); outline: 1.5px solid var(--oro); outline-offset: -9px;
+  }
+  .vale::before, .vale::after { content: ""; position: absolute; top: 62%; width: 26px; height: 26px; border-radius: 50%; background: var(--noche-2); }
+  .vale::before { left: -13px; } .vale::after { right: -13px; }
+  .etiqueta { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--pino); margin: 0 0 10px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: .95; margin: 0 0 6px; text-wrap: balance; }
+  .sub { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.5rem; margin: 0 0 22px; color: var(--acento); }
+  .linea { border: 0; border-top: 1.5px dashed rgba(74,16,24,.35); margin: 0 -8px 20px; }
+  .texto { font-size: 1.02rem; line-height: 1.6; margin: 0 0 22px; text-wrap: pretty; }
+  .detalle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; margin: 0 0 22px; }
+  .detalle div { background: rgba(0,0,0,.06); border-radius: 10px; padding: 10px 12px; }
+  .detalle dt { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--pino); margin: 0 0 3px; }
+  .detalle dd { margin: 0; font-size: .95rem; }
+  .firma { font-family: var(--display); font-style: italic; font-size: 1.45rem; margin: 0 0 18px; color: var(--acento); }
+  .canje { font: inherit; font-size: .9rem; color: var(--crema); background: var(--acento); border: 0; border-radius: 999px; padding: 11px 22px; cursor: pointer; }
+  .canje:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+  .sello { display: none; position: absolute; right: 22px; bottom: 74px; transform: rotate(-12deg); border: 3px solid var(--acento); color: var(--acento); border-radius: 8px; padding: 4px 12px; font-family: var(--display); font-weight: 700; font-size: 1.7rem; letter-spacing: .12em; opacity: .85; background: rgba(251,243,226,.6); }
+  .vale.usado .sello { display: block; }
+  .vale.usado .canje { display: none; }
+  .pie { font-size: .8rem; color: rgba(251,243,226,.65); text-align: center; margin: 0; font-style: italic; }
+  .inicio { text-align: center; padding-top: 12vh; }
+  .inicio h1 { color: var(--crema); font-size: 2.6rem; }
+  .inicio p { color: rgba(251,243,226,.75); line-height: 1.6; }
+
+  /* Álbum de viaje */
+  .album { max-width: 460px; gap: 30px; }
+  .album h1 { color: var(--crema); font-size: 3.1rem; text-align: center; margin: 0; }
+  .album .etiqueta { color: var(--oro); text-align: center; margin: 0 0 6px; }
+  .album .intro { font-family: var(--display); font-style: italic; font-size: 1.4rem; color: var(--oro); text-align: center; margin: 0; text-wrap: balance; }
+  .polaroid { position: relative; width: 100%; margin: 0; padding: 12px 12px 10px; background: var(--crema); color: var(--tinta); box-shadow: 0 14px 34px rgba(0,0,0,.5); transform: rotate(var(--giro, 0deg)); }
+  .polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; margin-left: -46px; background: rgba(224,184,82,.78); transform: rotate(-3deg); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .polaroid button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .polaroid img { display: block; width: 100%; height: auto; background: #d9cdb4; }
+  .polaroid figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.1; text-align: center; padding: 10px 6px 4px; color: var(--tinta); }
+  .album .cierre { text-align: center; }
+  .album .cierre .firma { color: var(--oro); margin: 0 0 4px; }
+  .album .cierre .saludo { margin-bottom: 6px; }
+  #lb { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; background: rgba(8,2,3,.94); }
+  #lb.abierto { display: flex; }
+  #lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #lb button { position: absolute; border: 0; border-radius: 999px; width: 46px; height: 46px; font-size: 1.5rem; line-height: 1; color: var(--crema); background: rgba(255,255,255,.14); cursor: pointer; }
+  #lb button:focus-visible { outline: 3px solid var(--oro); }
+  #lb .cerrar { top: 14px; right: 14px; } #lb .ant { left: 10px; top: 50%; margin-top: -23px; } #lb .sig { right: 10px; top: 50%; margin-top: -23px; }
+  @media (prefers-reduced-motion: reduce) { #nieve { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main id="app"></main>
+<script>
+/* Cada vale se abre con su código en la dirección: ...#codigo */
+var VALES = {
+  "k4m2": { tema: "azul", titulo: "Un desayuno", sub: "en tu cafetería favorita", texto: "Tú eliges el sitio. Nosotros ponemos las tostadas, el café y la charla.", cuando: "Cuando quieras", extra: ["Invitamos", "Nosotros"] },
+  "p7x9": { tema: "pino", titulo: "Una tarde de juegos", sub: "de mesa o videojuegos", texto: "Elige el juego y prepara la estrategia. Prometemos dejarte ganar una partida. O dos.", cuando: "Cuando quieras", extra: ["Premio", "Presumir"] },
+  "d3w8": { tema: "burdeos", titulo: "Una tarde de cine", sub: "la peli la eliges tú", texto: "Peli, palomitas y manta. Tú mandas con el mando.", cuando: "Cuando quieras", extra: ["Palomitas", "Incluidas"] },
+  "r6c5": { tema: "azul", titulo: "Una comida", sub: "cocinada por nosotros", texto: "Elige el plato que más te apetezca y nos encargamos nosotros de los fogones y de los platos.", cuando: "Cuando quieras", extra: ["Menú", "Lo eliges tú"] },
+  "b2z7": { tema: "pino", titulo: "Una tarde de bolos", sub: "las partidas las pagamos nosotros", texto: "Zapatos prestados y ganas de ganar. A ver quién se lleva más plenos.", cuando: "Cuando quieras", extra: ["Partidas", "Pagadas"] },
+  "n9h3": { tema: "burdeos", titulo: "Un día sin quejas", sub: "a tu entera disposición", texto: "Durante un día entero hacemos lo que nos pidas: recados, ayuda, lo que haga falta. Sin rechistar.", cuando: "Tú eliges el día", extra: ["Quejas", "Cero"] },
+  "w8q4": { tema: "pino", titulo: "Una tarde libre", sub: "para lo que tú quieras", texto: "Sin móviles y sin prisas. Una tarde para hacer lo que más te apetezca, y nosotros contigo.", cuando: "Cuando quieras", extra: ["Prisas", "Ninguna"] },
+  "f1v9": { tema: "burdeos", titulo: "La revancha", sub: "otra tarde de juegos", texto: "Una tarde nunca es suficiente. Esta vez, a ver quién gana de verdad.", cuando: "Cuando quieras", extra: ["Premio", "Presumir"] },
+  "m3h6": { tema: "pino", titulo: "Una foto familiar", sub: "para enmarcar", texto: "Una foto de familia de ahora, hecha para ti y lista para enmarcar. La hacemos cuando quieras.", cuando: "Cuando quieras", extra: ["Formato", "Para enmarcar"] },
+  "s8c1": { tema: "azul", titulo: "Otra foto familiar", sub: "porque una nunca basta", texto: "Otra foto de familia de ahora, para que tengas más de una donde elegir. La hacemos cuando quieras.", cuando: "Cuando quieras", extra: ["Formato", "Para enmarcar"] },
+  "g7s2": { tema: "azul", titulo: "Una cena", sub: "cocinada por nosotros", texto: "El menú lo eliges tú. Mesa puesta y velas, por si acaso.", cuando: "Cuando quieras", extra: ["Menú", "Lo eliges tú"] },
+  "z4a8": { tema: "burdeos", titulo: "Un día en familia", sub: "el 24 de diciembre", texto: "Un día entero para estar todos juntos, sin prisas y sin mirar el reloj. Tú pones el plan y nosotros ponemos las ganas.", cuando: "24 de diciembre", extra: ["Caduca", "Nunca"] }
+};
+var STAR = '<svg class="estrella" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 L10-10 L48 0 L10 10 L0 48 L-10 10 L-48 0 L-10-10Z"/></svg>';
+function guardado(k, v) { try { if (v === undefined) return localStorage.getItem("vale-" + k); localStorage.setItem("vale-" + k, v); } catch (e) { return null; } }
+
+var ALBUMS = {
+  "a3i7": { titulo: "Postales de Italia", intro: "Más rincones de un gran viaje.", fotos: [
+    ["photos/a3-01.jpg", "Lago y montañas"],
+    ["photos/a3-02.jpg", "Un lago de postal"],
+    ["photos/a3-03.jpg", "Con los aros olímpicos"],
+    ["photos/a3-04.jpg", "Ante el Castillo Sforzesco"],
+    ["photos/a3-05.jpg", "Venecia al atardecer"],
+    ["photos/a3-06.jpg", "El Puente de los Suspiros"],
+    ["photos/a3-07.jpg", "Bajo la cúpula de cristal"],
+    ["photos/a3-08.jpg", "El Duomo de frente"]
+  ] },
+  "a2c8": { titulo: "Vida de gato", intro: "Siestas, travesuras y mucho pelo.", fotos: [
+    ["photos/a2-01.jpg", "Bostezo del revés"],
+    ["photos/a2-02.jpg", "Dormido a su manera"],
+    ["photos/a2-03.jpg", "Siesta con vistas"],
+    ["photos/a2-04.jpg", "Sueño profundo"],
+    ["photos/a2-05.jpg", "Asomando por la caja"],
+    ["photos/a2-06.jpg", "Patas arriba"],
+    ["photos/a2-07.jpg", "Cara de sueño"],
+    ["photos/a2-08.jpg", "Listo para Papá Noel"],
+    ["photos/a2-09.jpg", "Reno de ocasión"],
+    ["photos/a2-10.jpg", "Escondido de todo"]
+  ] },
+  "a1m5": { titulo: "Milán y Lugano", intro: "Un viaje para guardar.", fotos: [
+    ["photos/a1-01.jpg", "Sobre los tejados del Duomo"],
+    ["photos/a1-02.jpg", "Siesta de viaje"],
+    ["photos/a1-03.jpg", "Los Navigli de noche"],
+    ["photos/a1-04.jpg", "Paseo junto al lago"],
+    ["photos/a1-05.jpg", "Con el lago de fondo"],
+    ["photos/a1-06.jpg", "Cielo de montaña"],
+    ["photos/a1-07.jpg", "Con vistas"],
+    ["photos/a1-08.jpg", "Los tres, arriba del todo"],
+    ["photos/a1-09.jpg", "Atardecer en el agua"]
+  ] }
+};
+var lbIdx = 0, lbFotos = [];
+function lbMostrar(i) {
+  lbIdx = (i + lbFotos.length) % lbFotos.length;
+  var im = document.querySelector("#lb img"); im.src = lbFotos[lbIdx][0]; im.alt = lbFotos[lbIdx][1];
+}
+function pintarAlbum(a) {
+  lbFotos = a.fotos;
+  var h = STAR + '<p class="etiqueta">Álbum de viaje</p><h1>' + a.titulo + '</h1><p class="intro">' + a.intro + '</p>';
+  a.fotos.forEach(function (f, i) {
+    var giro = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.2, -2.6, 1.8, -1][i % 9];
+    h += '<figure class="polaroid" style="--giro:' + giro + 'deg"><button type="button" data-i="' + i + '" aria-label="Ampliar foto: ' + f[1] + '"><img src="' + f[0] + '" alt="' + f[1] + '" ' + (i > 1 ? 'loading="lazy"' : '') + '></button><figcaption>' + f[1] + '</figcaption></figure>';
+  });
+  h += '<div class="cierre"><p class="saludo">Feliz Navidad, papá</p><p class="firma">Con cariño, Alex y Noa</p></div>' +
+       '<div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><button class="cerrar" type="button" aria-label="Cerrar">×</button><button class="ant" type="button" aria-label="Anterior">‹</button><button class="sig" type="button" aria-label="Siguiente">›</button></div>';
+  var app = document.getElementById("app"); app.className = "album"; app.innerHTML = h;
+  var lb = document.getElementById("lb");
+  app.querySelectorAll(".polaroid button").forEach(function (b) { b.addEventListener("click", function () { lbMostrar(+b.getAttribute("data-i")); lb.classList.add("abierto"); }); });
+  lb.querySelector(".cerrar").addEventListener("click", function () { lb.classList.remove("abierto"); });
+  lb.querySelector(".ant").addEventListener("click", function () { lbMostrar(lbIdx - 1); });
+  lb.querySelector(".sig").addEventListener("click", function () { lbMostrar(lbIdx + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.classList.remove("abierto"); });
+}
+addEventListener("keydown", function (e) {
+  var lb = document.getElementById("lb"); if (!lb || !lb.classList.contains("abierto")) return;
+  if (e.key === "Escape") lb.classList.remove("abierto");
+  if (e.key === "ArrowLeft") lbMostrar(lbIdx - 1);
+  if (e.key === "ArrowRight") lbMostrar(lbIdx + 1);
+});
+function pintar() {
+  var k = location.hash.replace("#", ""), v = VALES[k], app = document.getElementById("app");
+  app.className = "";
+  document.body.setAttribute("data-tema", v ? v.tema : "burdeos");
+  if (ALBUMS[k]) { pintarAlbum(ALBUMS[k]); window.scrollTo(0, 0); return; }
+  if (!v) {
+    app.innerHTML = STAR + '<div class="inicio"><h1>Feliz Navidad</h1><p>Escanea uno de los códigos de tu calendario de adviento para abrir tu vale.</p></div>';
+    return;
+  }
+  app.innerHTML = STAR + '<p class="saludo">Feliz Navidad, papá</p>' +
+    '<section class="vale" id="vale" aria-label="Vale">' +
+    '<p class="etiqueta">Vale por</p><h1>' + v.titulo + '</h1><p class="sub">' + v.sub + '</p><hr class="linea">' +
+    '<p class="texto">' + v.texto + '</p>' +
+    '<dl class="detalle"><div><dt>Cuándo</dt><dd>' + v.cuando + '</dd></div><div><dt>' + v.extra[0] + '</dt><dd>' + v.extra[1] + '</dd></div></dl>' +
+    '<p class="firma">Con cariño, Alex y Noa</p>' +
+    '<button class="canje" id="canje" type="button">Marcar como canjeado</button><div class="sello" aria-hidden="true">CANJEADO</div></section>' +
+    '<p class="pie">Este vale se canjea en persona.</p>';
+  var el = document.getElementById("vale");
+  if (guardado(k) === "1") el.classList.add("usado");
+  document.getElementById("canje").addEventListener("click", function () { el.classList.add("usado"); guardado(k, "1"); });
+}
+addEventListener("hashchange", pintar); pintar();
+
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.getElementById("nieve"), x = c.getContext("2d"), w, h, copos = [], d = devicePixelRatio || 1;
+  function medir() { w = c.width = innerWidth * d; h = c.height = innerHeight * d; c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px"; }
+  medir(); addEventListener("resize", medir);
+  for (var i = 0; i < 70; i++) copos.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2.2 + .8, v: Math.random() * .0007 + .0003, a: Math.random() * 6.28 });
+  (function paso() {
+    x.clearRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.8)";
+    copos.forEach(function (f) {
+      f.y += f.v * 16; f.a += .01; f.x += Math.sin(f.a) * .0006;
+      if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      x.beginPath(); x.arc(f.x * w, f.y * h, f.r * d, 0, 6.283); x.fill();
+    });
+    requestAnimationFrame(paso);
+  })();
+})();
+</script>
+</body>
+</html>
